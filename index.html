@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EcoConnect — Join & Earn +15 PTS</title>
+  <style>
+    body { margin: 0; font-family: 'Segoe UI', sans-serif; background: #030712; color: #fff; display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 18px; }
+    .card { max-width: 410px; width: 100%; background: #0B1120; border: 1.5px solid #00E5FF; border-radius: 24px; padding: 28px; text-align: center; box-shadow: 0 0 35px rgba(0,229,255,0.18); }
+    .badge { display: inline-block; background: #1E293B; color: #00E5FF; padding: 6px 14px; border-radius: 20px; font-size: 11px; font-weight: 800; letter-spacing: 1px; }
+    h1 { font-size: 28px; margin: 14px 0 6px; color: #fff; }
+    p { color: #94A3B8; font-size: 13px; line-height: 1.5; }
+    .code-box { background: #030712; border: 1.5px dashed #F59E0B; border-radius: 16px; padding: 14px; margin: 18px 0; }
+    .code { font-size: 24px; font-weight: 900; color: #F59E0B; letter-spacing: 2px; }
+    .btn { display: block; width: 100%; padding: 14px; border: none; border-radius: 14px; font-size: 14px; font-weight: 800; cursor: pointer; margin-top: 10px; text-decoration: none; box-sizing: border-box; }
+    .btn-cyan { background: #00E5FF; color: #030712; }
+    .btn-violet { background: #8B5CF6; color: #fff; }
+    #status { color: #10B981; font-size: 12px; font-weight: 700; margin-top: 8px; min-height: 18px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="badge">AVANTHI • CIVIC ACTION NETWORK</div>
+    <h1>⚡ EcoConnect</h1>
+    <p>Clean streets, verify with Gemini 3.5 AI & earn real UPI rewards! Use this referral code during Sign-Up for <b>+15 PTS</b> bonus:</p>
+    <div class="code-box">
+      <div style="font-size:11px;color:#94A3B8;">INVITE REFERRAL CODE</div>
+      <div class="code" id="refCode">ECO-AVANTHI</div>
+    </div>
+    <button class="btn btn-cyan" onclick="copyCode()">📋 Copy Referral Code (+15 PTS)</button>
+    <a class="btn btn-violet" id="openAppBtn" href="ecoconnect://invite">📲 Open EcoConnect App</a>
+    <div id="status"></div>
+  </div>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const code = (params.get('ref') || 'ECO-AVANTHI').toUpperCase();
+    document.getElementById('refCode').innerText = code;
+    document.getElementById('openAppBtn').href = 'ecoconnect://invite?ref=' + encodeURIComponent(code);
+    function copyCode() {
+      navigator.clipboard.writeText(code);
+      document.getElementById('status').innerText = '✓ Code ' + code + ' copied! Paste it in EcoConnect Sign-Up.';
+    }
+  </script>
+</body>
+</html>
